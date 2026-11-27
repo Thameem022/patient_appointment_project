@@ -1,5 +1,18 @@
+# OS / editor
 .DS_Store
+.vscode/
+.idea/
+
+# Python
 __pycache__/
 *.pyc
 .venv/
+
+# Secrets (keep .env.example)
 .env
+.env.*
+!.env.example
+
+# Runtime output
+traces.jsonl
+*.log
