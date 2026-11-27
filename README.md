@@ -168,7 +168,13 @@ The guard model uses the OpenAI [Decisions API](https://developers.openai.com/ap
 cut-offs (`THRESHOLDS` in `guardrails.py`), so the model scores and code decides. Bare replies
 such as a slot number or "yes" skip the model (it has no context for them and tends to refuse);
 keyword and intent checks still run on every message. A refused question is logged and treated
-as no signal. A false alarm costs a handoff; a miss could hurt
+as no signal.
+
+**If your key or region can't use `gpt-6-luna` or the Decisions API, the assistant still works:**
+any guard error is caught, logged as `guard_fallback`, and that turn falls back to the keyword and
+intent checks only, with no crash and no handoff.
+
+A false alarm costs a handoff; a miss could hurt
 someone, so it fails toward handing off. Emergency signals add "call 911 now".
 
 ### 3. Every failure maps to one predictable outcome
